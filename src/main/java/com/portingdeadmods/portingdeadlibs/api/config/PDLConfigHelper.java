@@ -1,9 +1,7 @@
 package com.portingdeadmods.portingdeadlibs.api.config;
 
 import com.portingdeadmods.portingdeadlibs.PortingDeadLibs;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import org.jetbrains.annotations.Nullable;
@@ -16,11 +14,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
 
-@EventBusSubscriber(modid = PortingDeadLibs.MODID)
 public class PDLConfigHelper {
     public static PDLConfig registerConfig(Class<?> configClass, ModConfig.Type configType, ModContainer modContainer) {
         PDLConfig pdlConfig = registerConfig(configClass, configType);
         pdlConfig.register(modContainer);
+        modContainer.getEventBus().addListener((ModConfigEvent.Loading event) -> onConfigReloaded(pdlConfig, event));
+        modContainer.getEventBus().addListener((ModConfigEvent.Reloading event) -> onConfigReloaded(pdlConfig, event));
         return pdlConfig;
     }
 
@@ -138,13 +137,16 @@ public class PDLConfigHelper {
         return null;
     }
 
-    @SubscribeEvent
-    static void onConfigReloaded(ModConfigEvent event) {
-        PDLConfig config = PDLConfigManager.CONFIGS.get(event.getConfig().getSpec());
-        for (String path : config.getConfigPaths()) {
-            PDLConfig.Value<?> value = config.getValue(path);
+    private static void onConfigReloaded(PDLConfig registeredConfig, ModConfigEvent event) {
+        PDLConfig eventConfig = PDLConfigManager.CONFIGS.get(event.getConfig().getSpec());
+        if (eventConfig != registeredConfig) {
+            return;
+        }
+
+        for (String path : registeredConfig.getConfigPaths()) {
+            PDLConfig.Value<?> value = registeredConfig.getValue(path);
             Field field = value.field();
-            setFieldValue(field, config.getSpecValue(path).get());
+            setFieldValue(field, registeredConfig.getSpecValue(path).get());
         }
     }
 
