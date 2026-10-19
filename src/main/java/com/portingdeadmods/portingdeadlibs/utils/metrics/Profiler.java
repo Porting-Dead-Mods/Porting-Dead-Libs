@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -86,7 +87,7 @@ public class Profiler {
 
             for (ProfilerInstance instance : INSTANCES.values()) {
                 String text = instance.getStats();
-                graphics.text(Minecraft.getInstance().font, text, 5, y, instance.color.getColor());
+                graphics.text(Minecraft.getInstance().font, Component.literal(text).withStyle(instance.color), 5, y, -1);
                 y += 10;
             }
         }

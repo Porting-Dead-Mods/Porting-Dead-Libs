@@ -144,28 +144,28 @@ public class Polygon implements Renderable {
 //        poseStack.popPose();
     }
 
-    private void renderFilledPolygon(Tesselator tesselator, Matrix4f matrix, int x, int y,
-                                     float r, float g, float b, float a) {
-        BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.TRIANGLES,
-                DefaultVertexFormat.POSITION_COLOR);
-
-        if (vertices.size() >= 3) {
-            Vector2f first = vertices.get(0);
-            for (int i = 1; i < vertices.size() - 1; i++) {
-                Vector2f second = vertices.get(i);
-                Vector2f third = vertices.get(i + 1);
-
-                buffer.addVertex(matrix, first.x + x, first.y + y, 0)
-                        .setColor(r, g, b, a);
-                buffer.addVertex(matrix, second.x + x, second.y + y, 0)
-                        .setColor(r, g, b, a);
-                buffer.addVertex(matrix, third.x + x, third.y + y, 0)
-                        .setColor(r, g, b, a);
-            }
-        }
-
-        //BufferUploader.drawWithShader(buffer.buildOrThrow());
-    }
+//    private void renderFilledPolygon(Tesselator tesselator, Matrix4f matrix, int x, int y,
+//                                     float r, float g, float b, float a) {
+//        BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.TRIANGLES,
+//                DefaultVertexFormat.POSITION_COLOR);
+//
+//        if (vertices.size() >= 3) {
+//            Vector2f first = vertices.get(0);
+//            for (int i = 1; i < vertices.size() - 1; i++) {
+//                Vector2f second = vertices.get(i);
+//                Vector2f third = vertices.get(i + 1);
+//
+//                buffer.addVertex(matrix, first.x + x, first.y + y, 0)
+//                        .setColor(r, g, b, a);
+//                buffer.addVertex(matrix, second.x + x, second.y + y, 0)
+//                        .setColor(r, g, b, a);
+//                buffer.addVertex(matrix, third.x + x, third.y + y, 0)
+//                        .setColor(r, g, b, a);
+//            }
+//        }
+//
+//        //BufferUploader.drawWithShader(buffer.buildOrThrow());
+//    }
 
 
     /* WIP, currently broken for some reason.
