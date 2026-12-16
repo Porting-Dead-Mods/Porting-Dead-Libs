@@ -1,11 +1,8 @@
 package com.portingdeadmods.portingdeadlibs.client;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import com.portingdeadmods.portingdeadlibs.PortingDeadLibs;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
@@ -17,7 +14,6 @@ public class PDLRenderTypes {
 			PortingDeadLibs.MODID+":nontranslucent_lines",
 			RenderSetup.builder(RenderPipelines.LINES)
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 	);
 
 	private static RenderType createDefault(String name, RenderSetup.RenderSetupBuilder builder) {

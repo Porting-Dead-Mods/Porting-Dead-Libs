@@ -35,7 +35,7 @@ public final class PortingDeadLibs {
             ExampleRegistries.BLOCKS.register(modEventBus);
             ExampleRegistries.BLOCK_ENTITIES.register(modEventBus);
 
-            PDLConfigHelper.registerConfig(ExampleConfig.class, ModConfig.Type.COMMON, modContainer);
+            PDLConfigHelper.registerConfig(ExampleConfig.class, ModConfig.Type.LOCAL, modContainer);
         }
 
     }

@@ -1,14 +1,15 @@
 package com.portingdeadmods.portingdeadlibs.api.gui.menus.slots;
 
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 public class SlotFluidHandler extends AbstractSlot {
-    private final IFluidHandler fluidHandler;
+    private final ResourceHandler<FluidResource> fluidHandler;
     private final int width;
     private final int height;
 
-    public SlotFluidHandler(IFluidHandler fluidHandler, int index, int x, int y, int width, int height) {
+    public SlotFluidHandler(ResourceHandler<FluidResource> fluidHandler, int index, int x, int y, int width, int height) {
         super(index, x, y);
         this.fluidHandler = fluidHandler;
         this.width = width;
@@ -16,11 +17,11 @@ public class SlotFluidHandler extends AbstractSlot {
     }
 
     public FluidStack getFluidStack() {
-        return fluidHandler.getFluidInTank(slot);
+        return fluidHandler.getResource(slot).toStack(fluidHandler.getAmountAsInt(slot));
     }
 
     public int getFluidCapacity() {
-        return fluidHandler.getTankCapacity(slot);
+        return fluidHandler.getCapacityAsInt(slot, fluidHandler.getResource(slot));
     }
 
     public int getWidth() {
@@ -31,7 +32,7 @@ public class SlotFluidHandler extends AbstractSlot {
         return height;
     }
 
-    public IFluidHandler getFluidHandler() {
+    public ResourceHandler<FluidResource> getFluidHandler() {
         return fluidHandler;
     }
 }

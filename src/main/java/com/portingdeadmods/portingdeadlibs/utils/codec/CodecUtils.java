@@ -28,7 +28,7 @@ import java.util.function.Supplier;
 public final class CodecUtils {
     public static final Codec<RecipeHolder<?>> RECIPE_HOLDER_CODEC = RecordCodecBuilder.create(instance -> instance.group (
             ResourceKey.codec(Registries.RECIPE).fieldOf("id").forGetter(RecipeHolder::id),
-            Recipe.CODEC.fieldOf("recipe").forGetter(RecipeHolder::value)
+            Recipe.DIRECT_CODEC.fieldOf("recipe").forGetter(RecipeHolder::value)
     ).apply(instance, RecipeHolder::new));
 
     public static <E> Codec<Set<E>> set(final Codec<E> elementCodec) {
