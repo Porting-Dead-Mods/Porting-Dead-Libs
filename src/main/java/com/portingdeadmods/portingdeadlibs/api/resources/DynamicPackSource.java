@@ -2,6 +2,7 @@ package com.portingdeadmods.portingdeadlibs.api.resources;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackMetadataResources;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
@@ -12,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 /*
  * Most of this code is from the Create mod <3
@@ -30,13 +32,13 @@ public record DynamicPackSource(String packId, PackType packType, Pack.Position 
         PackSelectionConfig selectionConfig = new PackSelectionConfig(true, packPosition, true);
         Pack.ResourcesSupplier resourcesSupplier = new Pack.ResourcesSupplier() {
             @Override
-            public @NotNull PackResources openPrimary(@NotNull PackLocationInfo packLocationInfo) {
+            public @NotNull PackMetadataResources openMetadata(@NotNull PackLocationInfo packLocationInfo) {
                 return packResources;
             }
 
             @Override
-            public @NotNull PackResources openFull(@NotNull PackLocationInfo packLocationInfo, @NotNull Pack.Metadata metadata) {
-                return packResources;
+            public @NotNull Stream<PackResources> openResources(@NotNull PackLocationInfo packLocationInfo, @NotNull Pack.Metadata metadata) {
+                return Stream.of(packResources);
             }
         };
         onLoad.accept(Pack.readMetaAndCreate(locationInfo, resourcesSupplier, packType, selectionConfig));

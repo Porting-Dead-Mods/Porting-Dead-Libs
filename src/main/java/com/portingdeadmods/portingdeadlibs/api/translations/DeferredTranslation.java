@@ -10,7 +10,7 @@ public class DeferredTranslation<T extends TranslatableConstant> extends Deferre
         super(key);
     }
 
-    public String key() {
+    public String translationKey() {
         return get().key(this.getId().getNamespace());
     }
 
